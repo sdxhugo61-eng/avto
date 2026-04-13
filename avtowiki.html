@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AvtoWiki - Mashinalar Ensiklopediyasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .car-card:hover .car-image { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-slate-900 min-h-screen">
+    <!-- Header -->
+    <header class="bg-slate-800/80 backdrop-blur-sm sticky top-0 z-50 border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-car text-3xl text-cyan-400"></i>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">Avto<span class="text-cyan-400">Wiki</span></h1>
+                        <p class="text-slate-400 text-xs">Mashinalar Ensiklopediyasi</p>
+                    </div>
+                </div>
+                <div class="relative w-full md:w-96">
+                    <input type="text" id="searchInput" placeholder="Mashina qidiring..." 
+                        class="w-full bg-slate-700 text-white px-4 py-2 pl-10 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                    <i class="fas fa-search absolute left-3 top-3 text-slate-400"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filters -->
+    <div class="bg-slate-800 py-4 border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-wrap gap-3 justify-center">
+                <button onclick="filterCars('all')" class="filter-btn active bg-cyan-500 text-slate-900 px-5 py-2 rounded-full font-medium hover:bg-cyan-400 transition">Hammasi</button>
+                <button onclick="filterCars('sedan')" class="filter-btn bg-slate-700 text-white px-5 py-2 rounded-full font-medium hover:bg-cyan-500 hover:text-slate-900 transition">Sedan</button>
+                <button onclick="filterCars('suv')" class="filter-btn bg-slate-700 text-white px-5 py-2 rounded-full font-medium hover:bg-cyan-500 hover:text-slate-900 transition">SUV</button>
+                <button onclick="filterCars('coupe')" class="filter-btn bg-slate-700 text-white px-5 py-2 rounded-full font-medium hover:bg-cyan-500 hover:text-slate-900 transition">Kupe</button>
+                <button onclick="filterCars('electro')" class="filter-btn bg-slate-700 text-white px-5 py-2 rounded-full font-medium hover:bg-cyan-500 hover:text-slate-900 transition">Elektro</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Cars Grid -->
+        <div id="carsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cars will be rendered here -->
+        </div>
+    </main>
+
+    <!-- Car Detail Modal -->
+    <div id="carModal" class="fixed inset-0 bg-black/80 hidden z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-slate-800 rounded-2xl max-w-2xl w-full p-6 relative my-8">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalContent">
+                <!-- Modal content will be rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <section class="bg-slate-800 py-12 border-t border-slate-700">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div>
+                    <i class="fas fa-car text-4xl text-cyan-400 mb-3"></i>
+                    <p class="text-3xl font-bold text-white">50+</p>
+                    <p class="text-slate-400">Mashina turlari</p>
+                </div>
+                <div>
+                    <i class="fas fa-globe text-4xl text-cyan-400 mb-3"></i>
+                    <p class="text-3xl font-bold text-white">20+</p>
+                    <p class="text-slate-400">Ishlab chiqaruvchi</p>
+                </div>
+                <div>
+                    <i class="fas fa-tags text-4xl text-cyan-400 mb-3"></i>
+                    <p class="text-3xl font-bold text-white">5</p>
+                    <p class="text-slate-400">Kategoriya</p>
+                </div>
+                <div>
+                    <i class="fas fa-users text-4xl text-cyan-400 mb-3"></i>
+                    <p class="text-3xl font-bold text-white">100%</p>
+                    <p class="text-slate-400">Malumot</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>© 2026 AvtoWiki.uz - Barcha huquqlar himoyalangan</p>
+            <p class="text-sm mt-2">Mashinalar haqida to'liq ma'lumot</p>
+        </div>
+    </footer>
+
+    <script>
+        const cars = [
+            { id: 1, name: "Tesla Model 3", brand: "Tesla", type: "electro", year: 2024, price: 35000, image: "🚗", specs: { engine: "Electric 283HP", battery: "82 kWh", range: "430 km", speed: "225 km/h", acceleration: "5.6s" }, description: "Tesla Model 3 - eng mashhur elektromobil. Yuqori texnologiya va kam energiya sarfi bilan ajralib turadi." },
+            { id: 2, name: "BMW M3 Competition", brand: "BMW", type: "sedan", year: 2024, price: 85000, image: "🚗", specs: { engine: "3.0L TwinTurbo 510HP", transmission: "8-Auto", drive: "RWD", speed: "290 km/h", acceleration: "3.4s" }, description: "BMW M3 Competition - sport sedan. Yuqori quvvat va ajoyib boshqaruv." },
+            { id: 3, name: "Mercedes G63 AMG", brand: "Mercedes", type: "suv", year: 2024, price: 165000, image: "🚗", specs: { engine: "4.0L TwinTurbo 585HP", transmission: "9-Auto", drive: "AWD", speed: "220 km/h", acceleration: "4.5s" }, description: "Mercedes-AMG G63 - lux SUV. Off-road qobiliyati va ichki bezaklari bilan mashhur." },
+            { id: 4, name: "Porsche 911 Carrera", brand: "Porsche", type: "coupe", year: 2024, price: 115000, image: "🚗", specs: { engine: "3.0L TwinTurbo 385HP", transmission: "8-PDK", drive: "RWD", speed: "291 km/h", acceleration: "4.2s" }, description: "Porsche 911 - klassik sportkar. Eng tanish va sevilgan sport avtomobil." },
+            { id: 5, name: "Toyota Camry", brand: "Toyota", type: "sedan", year: 2024, price: 35000, image: "🚗", specs: { engine: "2.5L Hybrid 208HP", transmission: "CVT", drive: "FWD", speed: "200 km/h", acceleration: "8.3s" }, description: "Toyota Camry - eng mashhur sedan. Ishonchlilik va ixchamlik." },
+            { id: 6, name: "Tesla Model X", brand: "Tesla", type: "electro", year: 2024, price: 55000, image: "🚗", specs: { engine: "Dual Motor 670HP", battery: "100 kWh", range: "580 km", speed: "250 km/h", acceleration: "3.9s" }, description: "Tesla Model X - elektro SUV. Falcon wings eshiklari bilan." },
+            { id: 7, name: "Toyota Land Cruiser", brand: "Toyota", type: "suv", year: 2024, price: 90000, image: "🚗", specs: { engine: "3.5L TwinTurbo 409HP", transmission: "10-Auto", drive: "AWD", speed: "210 km/h", acceleration: "6.7s" }, description: "Toyota Land Cruiser - eng kuchli off-road. Haqiqiy dzyip." },
+            { id: 8, name: "Audi RS e-tron GT", brand: "Audi", type: "electro", year: 2024, price: 105000, image: "🚗", specs: { engine: "Dual Motor 646HP", battery: "93 kWh", range: "488 km", speed: "250 km/h", acceleration: "3.3s" }, description: "Audi RS e-tron GT - elektro sportkar. Elegant dizayn va yuqori tezlik." },
+            { id: 9, name: "Honda Civic Type R", brand: "Honda", type: "sedan", year: 2024, price: 45000, image: "🚗", specs: { engine: "2.0L Turbo 315HP", transmission: "6-Manual", drive: "FWD", speed: "270 km/h", acceleration: "5.0s" }, description: "Honda Civic Type R - eng kuchli Civic. Track uchun mo'ljallangan." },
+            { id: 10, name: "Lamborghini Huracan", brand: "Lamborghini", type: "coupe", year: 2024, price: 265000, image: "🚗", specs: { engine: "5.2L V10 610HP", transmission: "7-DCT", drive: "AWD", speed: "325 km/h", acceleration: "3.2s" }, description: "Lamborghini Huracan - superkar. Ajoyib dizayn va quvvat." },
+            { id: 11, name: "Chevrolet Tahoe", brand: "Chevrolet", type: "suv", year: 2024, price: 55000, image: "🚗", specs: { engine: "5.3L V8 355HP", transmission: "10-Auto", drive: "AWD", speed: "180 km/h", acceleration: "7.5s" }, description: "Chevrolet Tahoe - katta SUV. Katta oila uchun mos." },
+            { id: 12, name: "Hyundai Ioniq 5", brand: "Hyundai", type: "electro", year: 2024, price: 42000, image: "🚗", specs: { engine: "Dual Motor 325HP", battery: "77.4 kWh", range: "488 km", speed: "185 km/h", acceleration: "5.2s" }, description: "Hyundai Ioniq 5 - elektro crossover. Retrofuturistik dizayn." },
+        ];
+
+        function renderCars(filter = 'all', search = '') {
+            const grid = document.getElementById('carsGrid');
+            let filtered = filter === 'all' ? cars : cars.filter(c => c.type === filter);
+            
+            if (search) {
+                filtered = filtered.filter(c => 
+                    c.name.toLowerCase().includes(search.toLowerCase()) ||
+                    c.brand.toLowerCase().includes(search.toLowerCase())
+                );
+            }
+
+            grid.innerHTML = filtered.map(car => `
+                <div class="car-card bg-slate-800 rounded-xl overflow-hidden cursor-pointer hover:ring-2 hover:ring-cyan-400 transition" onclick="showCarDetails(${car.id})">
+                    <div class="car-image h-48 bg-gradient-to-br from-slate-700 to-slate-600 flex items-center justify-center transition-transform overflow-hidden">
+                        <span class="text-8xl">${car.image}</span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="bg-cyan-500/20 text-cyan-400 text-xs px-2 py-1 rounded">${car.brand}</span>
+                            <span class="text-slate-400 text-sm">${car.year}</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">${car.name}</h3>
+                        <p class="text-slate-400 text-sm line-clamp-2 mb-4">${car.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-cyan-400 font-bold text-lg">$${car.price.toLocaleString()}</span>
+                            <button class="bg-cyan-500 hover:bg-cyan-400 text-slate-900 px-4 py-2 rounded-lg font-medium transition">
+                                Batafsil <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCars(type) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-cyan-500', 'text-slate-900');
+                btn.classList.add('bg-slate-700', 'text-white');
+            });
+            event.target.classList.remove('bg-slate-700', 'text-white');
+            event.target.classList.add('bg-cyan-500', 'text-slate-900');
+            renderCars(type, document.getElementById('searchInput').value);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderCars(document.querySelector('.filter-btn.active')?.textContent?.toLowerCase().includes('hammasi') ? 'all' : document.querySelector('.filter-btn.active').textContent.toLowerCase(), e.target.value);
+        });
+
+        function showCarDetails(id) {
+            const car = cars.find(c => c.id === id);
+            const modal = document.getElementById('carModal');
+            const content = document.getElementById('modalContent');
+
+            content.innerHTML = `
+                <div class="text-center mb-6">
+                    <span class="text-9xl">${car.image}</span>
+                    <h2 class="text-2xl font-bold text-white mt-4">${car.name}</h2>
+                    <span class="bg-cyan-500/20 text-cyan-400 text-sm px-3 py-1 rounded mt-2 inline-block">${car.brand} • ${car.year}</span>
+                </div>
+                <p class="text-slate-300 mb-6">${car.description}</p>
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    ${Object.entries(car.specs).map(([key, value]) => `
+                        <div class="bg-slate-700 rounded-lg p-3">
+                            <p class="text-slate-400 text-xs uppercase mb-1">${key}</p>
+                            <p class="text-white font-medium">${value}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="flex justify-between items-center pt-4 border-t border-slate-700">
+                    <div>
+                        <p class="text-slate-400 text-sm">Narxi</p>
+                        <p class="text-2xl font-bold text-cyan-400">$${car.price.toLocaleString()}</p>
+                    </div>
+                    <button class="bg-cyan-500 hover:bg-cyan-400 text-slate-900 px-6 py-3 rounded-lg font-semibold transition">
+                        <i class="fas fa-heart mr-2"></i>Saqlash
+                    </button>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('carModal').classList.add('hidden');
+        }
+
+        document.getElementById('carModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('carModal')) {
+                closeModal();
+            }
+        });
+
+        renderCars();
+    </script>
+</body>
+</html>
